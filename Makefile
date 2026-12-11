@@ -6,8 +6,7 @@ REPO_SOURCE_FILES ?= $(REPO_FILES) | egrep -zZv '(\.png)$$'
 
 .PHONY: dev
 dev:
-	cd ../ && python -m SimpleHTTPServer &
-	xdg-open 'http://localhost:8000/ohs/'
+	node scripts/dev_server.mjs
 
 .PHONY: qa-https-everywhere
 qa-https-everywhere:

@@ -12,8 +12,9 @@ function numberWithSpace(x) {
 /* }}} */
 
 $(function() {
-    var stats_csv_source = 'https://openingh.openstreetmap.de/stats_data/';
-    // stats_csv_source = '../oh-stats/'; // FIXME dev
+    const stats_csv_source = ['localhost', '127.0.0.1'].includes(window.location.hostname)
+        ? '/stats_data/'
+        : 'https://openingh.openstreetmap.de/stats_data/';
 
     function isCanvasSupported(){
         var elem = document.createElement('canvas');
